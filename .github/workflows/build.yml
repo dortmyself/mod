@@ -48,6 +48,10 @@ jobs:
           python3 mod_part2.py
           python3 mod_part3.py
           chmod +x gradlew
+          sed -i 's/c.timeSinceIgnited = 0;//g' src/main/java/com/omnitech/mod/items/ItemSilenceAmulet.java
+          sed -i 's/net.minecraft.client.gui.GuiCrafting/net.minecraft.client.gui.inventory.GuiCrafting/g' src/main/java/com/omnitech/mod/gui/GuiHandler.java
+          sed -i 's/EntityEquipmentSlot\[EntityEquipmentSlot.MAINHAND\]/EntityEquipmentSlot[]{EntityEquipmentSlot.MAINHAND}/g' src/main/java/com/omnitech/mod/enchant/EnchantmentSealOfDecay.java
+
           ./gradlew build
 
       - name: Upload Compiled JAR
