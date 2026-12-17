@@ -1,0 +1,36 @@
+name: Build Minecraft Mod
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'setup_mod.py'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      - name: Prepare Forge MDK 1.12.2 and Build
+        run: |
+          MDK_URL=$(echo "aHR0cHM6Ly9tYXZlbi5taW5lY3JhZnRmb3JnZS5uZXQvbmV0L21pbmVjcmFmdGZvcmdlL2ZvcmdlLzEuMTIuMi0xNC4yMy41LjI4NTkvZm9yZ2UtMS4xMi4yLTE0LjIzLjUuMjg1OS1tZGsuemlw" | base64 -d)
+          wget -q "$MDK_URL" -O mdk.zip
+          unzip -qo mdk.zip
+          rm -rf mdk.zip src/main/java/com/example
+          mkdir -p src/main/java/com/omnitech/mod/{items,blocks,tiles,gui,enchant,world} src/main/resources/assets/omnitech/{textures/items,textures/blocks,models/item,models/block,blockstates,lang}
+          python3 setup_mod.py
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload Compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniTech-Mod-1.12.2
+          path: build/libs/*.jar
