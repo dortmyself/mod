@@ -26,6 +26,7 @@ jobs:
           rm -rf mdk.zip src/main/java/com/example
           mkdir -p src/main/java/com/omnitech/mod/{items,blocks,tiles,gui,enchant,world} src/main/resources/assets/omnitech/{textures/items,textures/blocks,models/item,models/block,blockstates,lang}
           python3 setup_mod.py
+          sed -i 's/byIndex/getFront/g' src/main/java/com/omnitech/mod/items/ItemEngineerTablet.java
           chmod +x gradlew
           ./gradlew build
 
